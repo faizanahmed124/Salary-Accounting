@@ -1,0 +1,72 @@
+{
+ "doctype": "DocType",
+ "name": "Salary Accounting Detail",
+ "module": "Salary Accounting",
+ "engine": "InnoDB",
+ "field_order": [
+  "salary_slip_field",
+  "account_type",
+  "debit_account",
+  "credit_account",
+  "cost_center",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "salary_slip_field",
+   "label": "Salary Slip Field",
+   "fieldtype": "Link",
+   "options": "Salary Slip Field Master",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "account_type",
+   "label": "Account Type",
+   "fieldtype": "Select",
+   "options": "Earning\nDeduction",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "debit_account",
+   "label": "Debit Account",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "credit_account",
+   "label": "Credit Account",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "cost_center",
+   "label": "Cost Center",
+   "fieldtype": "Link",
+   "options": "Cost Center",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "is_active",
+   "label": "Is Active",
+   "fieldtype": "Check",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}

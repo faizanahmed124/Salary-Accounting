@@ -1,0 +1,111 @@
+{
+ "doctype": "DocType",
+ "name": "Employee Salary Accounting Template",
+ "module": "Salary Accounting",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_name",
+  "company",
+  "is_active",
+  "remarks",
+  "section_employees",
+  "employees",
+  "section_details",
+  "details"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "label": "Template Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "is_active",
+   "label": "Is Active",
+   "fieldtype": "Check",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "label": "Remarks",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "section_details",
+   "label": "Salary Accounting Details",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "details",
+   "label": "Details",
+   "fieldtype": "Table",
+   "options": "Salary Accounting Detail",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_employees",
+   "label": "Assigned Employees",
+   "fieldtype": "Section Break",
+   "description": "Only these employees are posted with this template. An employee can be in one active template only."
+  },
+  {
+   "fieldname": "employees",
+   "label": "Employees",
+   "fieldtype": "Table",
+   "options": "Salary Accounting Employee"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "field:template_name",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1
+  }
+ ],
+ "track_changes": 1,
+ "title_field": "template_name"
+}

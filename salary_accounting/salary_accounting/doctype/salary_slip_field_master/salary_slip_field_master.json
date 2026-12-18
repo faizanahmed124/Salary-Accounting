@@ -1,0 +1,89 @@
+{
+ "doctype": "DocType",
+ "name": "Salary Slip Field Master",
+ "module": "Salary Accounting",
+ "engine": "InnoDB",
+ "field_order": [
+  "label",
+  "source_type",
+  "slip_field",
+  "salary_component"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "label": "Label",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_type",
+   "label": "Source Type",
+   "fieldtype": "Select",
+   "options": "Parent Field\nEarning Component\nDeduction Component",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "slip_field",
+   "label": "Salary Slip Field",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.source_type=='Parent Field'",
+   "description": "Fieldname on Salary Slip (a Currency or Float field)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "salary_component",
+   "label": "Salary Component",
+   "fieldtype": "Link",
+   "options": "Salary Component",
+   "depends_on": "eval:doc.source_type!='Parent Field'",
+   "description": "Amount of this component's row(s) in the Earnings / Deductions table",
+   "in_list_view": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "field:label",
+ "naming_rule": "By fieldname",
+ "allow_rename": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1
+  }
+ ],
+ "links": [],
+ "track_changes": 1
+}
